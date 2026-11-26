@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410">
+  <rect width="720" height="410" rx="14" fill="#0f172a"/>
+  <rect x="12" y="12" width="696" height="386" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="28" y="46" font-family="system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Before: startPolling() Clobbers Concurrent Saves</text>
+  <rect x="520" y="25" width="172" height="28" rx="14" fill="#7f1d1d"/>
+  <text x="606" y="43" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#fecaca">OVERWRITES SAVES</text>
+  <text x="28" y="76" font-family="system-ui, Segoe UI, sans-serif" font-size="13" fill="#94a3b8">Timeline: startPolling() pauses on /events/list or /files/get -&gt; local upsertFile() writes -&gt; poll resolves</text>
+  <rect x="28" y="96" width="664" height="36" rx="6" fill="#1e293b"/>
+  <text x="44" y="119" font-family="system-ui, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#cbd5e1">fsMap Path</text>
+  <text x="220" y="119" font-family="system-ui, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#cbd5e1">Resulting Content After Poll</text>
+  <text x="588" y="119" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#cbd5e1">Outcome</text>
+  
+      <rect x="28" y="148" width="664" height="42" rx="8" fill="#2a1215" stroke="#ef4444" stroke-width="1.2"/>
+      <text x="44" y="174" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#fca5a5">existing.tsx</text>
+      <text x="220" y="174" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#fecaca">"before" (stale snapshot)</text>
+      <rect x="500" y="158" width="176" height="22" rx="11" fill="#7f1d1d"/>
+      <text x="588" y="173" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#fecaca">REVERTED local update</text>
+    
+
+      <rect x="28" y="200" width="664" height="42" rx="8" fill="#2a1215" stroke="#ef4444" stroke-width="1.2"/>
+      <text x="44" y="226" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#fca5a5">new.tsx</text>
+      <text x="220" y="226" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#f87171">(missing from fsMap!)</text>
+      <rect x="500" y="210" width="176" height="22" rx="11" fill="#7f1d1d"/>
+      <text x="588" y="225" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#fecaca">DROPPED new local file</text>
+    
+
+      <rect x="28" y="252" width="664" height="42" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+      <text x="44" y="278" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#e2e8f0">remote.tsx</text>
+      <text x="220" y="278" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#cbd5e1">"remote update"</text>
+      <rect x="500" y="262" width="176" height="22" rx="11" fill="#334155"/>
+      <text x="588" y="277" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Remote FILE_UPDATED</text>
+    
+
+      <rect x="28" y="304" width="664" height="42" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+      <text x="44" y="330" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#94a3b8">deleted.tsx</text>
+      <text x="220" y="330" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#94a3b8">(deleted)</text>
+      <rect x="500" y="314" width="176" height="22" rx="11" fill="#334155"/>
+      <text x="588" y="329" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Remote FILE_DELETED</text>
+    
+  <text x="28" y="380" font-family="system-ui, Segoe UI, sans-serif" font-size="12.5" fill="#94a3b8">Cause: new Map(state.fsMap) cloned pre-await snapshot &amp; set({ fsMap: updates }) replaced latest state.</text>
+</svg>
